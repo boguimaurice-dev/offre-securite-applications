@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit et durcissement des applications qui encaissent et remboursent : rôles vérifiés côté serveur, double validation des opérations d'argent, historique de paiement immuable, journal d'audit. Diagnostic 3 jours, forfait fixe.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sécurisation d'applications avec paiements — Audit &amp; durcissement">
+<meta property="og:description" content="Un admin ne peut plus créditer ou rembourser seul. Chaque paiement a un historique infalsifiable. Livré avec les tests qui prouvent chaque correction.">
+<meta property="og:locale" content="fr_CI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1b2a">
+<title>Sécurisation d'applications avec paiements — Offre</title>
+<style>
+  :root{
+    --ink:#0d1b2a; --ink-2:#33475b; --muted:#6b7c8f;
+    --line:#e2e8f0; --bg:#f7f9fc; --card:#ffffff;
+    --accent:#0e7c66; --accent-soft:#e6f5f1;
+    --warn:#b42318; --warn-soft:#fdecea;
+    --gold:#8a6d1f; --gold-soft:#fdf6e3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; font-size:15px;
+  }
+  .page{max-width:900px;margin:0 auto;background:var(--card);padding:48px 56px 56px}
+  header.hero{
+    background:linear-gradient(135deg,#0d1b2a 0%,#16324a 60%,#0e7c66 140%);
+    color:#fff;margin:-48px -56px 32px;padding:44px 56px 38px;
+  }
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#9fd8c9;font-weight:700;margin:0 0 10px}
+  h1{font-size:29px;line-height:1.2;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+  .sub{font-size:16px;color:#dfe9f2;margin:0;max-width:640px}
+  .hero .meta{margin-top:20px;font-size:12.5px;color:#b9cddd;display:flex;flex-wrap:wrap;gap:16px}
+  h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:20px 0 6px}
+  p{margin:0 0 10px}
+  .lead{font-size:16px;color:var(--ink-2)}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .card.hi{border-color:#bfe3d9;background:var(--accent-soft)}
+  .card .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent)}
+  .card h3{margin:6px 0 4px;font-size:16px}
+  .price{font-size:22px;font-weight:800;margin:6px 0 2px}
+  .price small{font-size:12px;font-weight:600;color:var(--muted)}
+  ul{margin:8px 0 0;padding-left:18px}
+  li{margin:4px 0}
+  .checks{list-style:none;padding:0;margin:10px 0 0}
+  .checks li{padding-left:24px;position:relative;margin:6px 0}
+  .checks li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800}
+  .crosses{list-style:none;padding:0;margin:10px 0 0}
+  .crosses li{padding-left:24px;position:relative;margin:6px 0}
+  .crosses li:before{content:"✕";position:absolute;left:0;top:0;color:var(--warn);font-weight:800}
+  .alert{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 18px;border-radius:8px;margin:16px 0}
+  .alert b{color:var(--warn)}
+  .quote{border-left:4px solid var(--accent);padding:10px 0 10px 16px;color:var(--ink-2);font-style:italic;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .num{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+  .steps li{counter-increment:s;padding-left:38px;position:relative;margin:12px 0}
+  .steps li:before{
+    content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .cta{background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px;margin-top:30px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .cta .big{font-size:17px;font-weight:700;margin:0 0 4px}
+  .cta .small{font-size:13px;color:#b9cddd;margin:0}
+  .cta a{background:var(--accent);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap}
+  .fine{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid #efdfb3}
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    .page{max-width:none;padding:0}
+    header.hero{margin:0 0 18pt;padding:22pt 24pt}
+    h2{page-break-after:avoid}
+    .card,.alert,.cta{page-break-inside:avoid}
+    .cta a{border:1px solid #fff}
+  }
+  @media (max-width:720px){
+    .page{padding:24px 20px}
+    header.hero{margin:-24px -20px 22px;padding:30px 20px}
+    .g3,.g2{grid-template-columns:1fr}
+    h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <p class="kicker">Audit &amp; durcissement — applications avec paiements</p>
+  <h1>Votre application manipule de l'argent.<br>Elle ne devrait pas tenir sur la parole d'un seul admin.</h1>
+  <p class="sub">Je sécurise les applications qui encaissent et remboursent (Wave, Orange Money, MTN MoMo, Stripe, Paystack) : rôles réels, double validation des opérations sensibles, historique de paiement immuable, journal d'audit. Livré avec les tests qui prouvent chaque correction.</p>
+  <div class="meta">
+    <span>Maurice BOGUI</span>
+    <span>Développeur sécurité applicative</span>
+    <span>Abidjan · à distance</span>
+    <span>WhatsApp +225 01 51 74 01 87</span>
+  </div>
+</header>
+
+<p class="lead">La plupart des applications que j'audite ne sont pas « piratées » : elles sont <strong>mal gouvernées de l'intérieur</strong>. Un administrateur peut créditer un abonnement, rembourser un client ou changer un statut de paiement seul, en un clic, sans trace. Le jour où un client conteste, il n'y a aucune preuve à produire.</p>
+
+<div class="alert">
+  <b>Trois constats que je retrouve presque systématiquement</b>
+  <ul class="crosses">
+    <li>Un panneau admin qui déplace de l'argent <strong>sans second validateur</strong> — aucune séparation des pouvoirs.</li>
+    <li>Le statut d'un paiement est un <strong>champ modifiable</strong> : on écrase la valeur, l'historique disparaît.</li>
+    <li>Aucun <strong>journal d'audit</strong> : impossible de dire qui a fait quoi, quand, depuis où.</li>
+  </ul>
+</div>
+
+<h2>Ce que couvre l'intervention</h2>
+<p>Un référentiel de <strong>58 contrôles</strong> répartis en huit domaines, chacun avec le test qui prouve qu'il est tenu.</p>
+
+<div class="grid g2">
+  <div class="card">
+    <span class="tag">Accès</span>
+    <h3>Authentification &amp; rôles</h3>
+    <ul>
+      <li>Rôles <em>user / admin / super-admin</em> vérifiés côté serveur, jamais dans l'URL</li>
+      <li>Chaque route, chaque API, chaque action : authentifié ? rôle ? propriétaire de la ressource ?</li>
+      <li>Un client ne peut pas lire les données d'un autre en changeant l'identifiant</li>
+      <li>Mots de passe hashés, sessions HttpOnly, déconnexion qui invalide réellement</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag">Anti-abus</span>
+    <h3>OTP &amp; limitation de débit</h3>
+    <ul>
+      <li>Codes OTP à 6 chiffres, 5 minutes, usage unique, 5 tentatives</li>
+      <li>Blocage 15 minutes, 3 renvois par heure, code jamais renvoyé ni journalisé</li>
+      <li>Limites par IP <em>et</em> par compte sur connexion, OTP, inscription, paiement, remboursement</li>
+      <li>Réponses 429 génériques : aucun indice sur l'existence d'un compte</li>
+    </ul>
+  </div>
+  <div class="card hi">
+    <span class="tag">Le cœur du problème</span>
+    <h3>Argent : double validation</h3>
+    <ul>
+      <li>Un admin <strong>demande</strong>, un <strong>autre</strong> valide, le système exécute</li>
+      <li>Contrôles avant exécution : montant, bénéficiaire, solde, statut d'origine</li>
+      <li>Personne ne peut modifier un solde ou un montant à la main</li>
+      <li>Chaque demande et chaque refus sont tracés</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag">Traçabilité</span>
+    <h3>Historique immuable</h3>
+    <ul>
+      <li>Machine à états stricte : <span class="num">en_attente → reussie / echouee / annulee</span>, <span class="num">reussie → remboursement_demande → remboursement_valide → remboursee</span></li>
+      <li>Interdits verrouillés : <span class="num">reussie → annulee</span>, <span class="num">remboursee → reussie</span></li>
+      <li>Chaque changement = un événement (ancien statut, nouveau, acteur, motif, horodatage)</li>
+      <li>Statut affiché recalculé depuis l'historique, jamais lu dans un champ éditable</li>
+      <li>Vérité du prestataire : si Wave ou Orange Money dit autre chose, c'est lui qui a raison</li>
+    </ul>
+  </div>
+</div>
+
+<p style="margin-top:14px"><strong>Idempotence incluse</strong> : un double-clic sur « Payer » ne crée jamais deux transactions — c'est le défaut le plus coûteux et le plus fréquent.</p>
+
+<h2>Trois façons de travailler ensemble</h2>
+
+<div class="grid g3">
+  <div class="card">
+    <span class="tag">Étape 1</span>
+    <h3>Diagnostic express</h3>
+    <p class="price">150 000 F<small> / forfait</small></p>
+    <p style="font-size:13px;color:var(--muted);margin:0">3 jours ouvrés</p>
+    <ul>
+      <li>Cartographie des routes, rôles et chemins d'argent</li>
+      <li>40 contrôles passés sur le code et l'app en ligne</li>
+      <li>Rapport priorisé : critique / élevé / moyen</li>
+      <li>5 tests rejouables par vous</li>
+      <li>Restitution en visio, 45 minutes</li>
+    </ul>
+  </div>
+  <div class="card hi">
+    <span class="tag">Recommandé</span>
+    <h3>Durcissement complet</h3>
+    <p class="price">900 000 F<small> / forfait</small></p>
+    <p style="font-size:13px;color:var(--muted);margin:0">10 à 15 jours ouvrés</p>
+    <ul>
+      <li>Les 58 contrôles implémentés dans votre code</li>
+      <li>Migrations idempotentes, déploiement accompagné</li>
+      <li>11 tests de recette rejoués devant vous</li>
+      <li>Checklist finale que vous exécutez vous-même</li>
+      <li><strong>Garantie corrective 30 jours</strong> incluse</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag">Dans la durée</span>
+    <h3>Sérénité</h3>
+    <p class="price">120 000 F<small> / mois</small></p>
+    <p style="font-size:13px;color:var(--muted);margin:0">Engagement 3 mois</p>
+    <ul>
+      <li>Veille des dépendances et correctifs</li>
+      <li>Revue de chaque changement sensible</li>
+      <li>Test de restauration trimestriel</li>
+      <li>Astreinte 48 h sur incident</li>
+      <li>Rapport mensuel d'exposition</li>
+    </ul>
+  </div>
+</div>
+
+<p style="margin-top:12px"><span class="badge">Le diagnostic est déduit du forfait Durcissement</span> si vous l'enchaînez dans les 30 jours.</p>
+
+<h3>Options</h3>
+<table>
+  <tr><th>Option</th><th>Prix</th><th>Pour qui</th></tr>
+  <tr><td>Déploiement et bascule accompagnés (migrations, clés, publication)</td><td class="num">+ 150 000 F</td><td>Équipe sans DevOps</td></tr>
+  <tr><td>Module remboursement complet (six états, four-eyes, page admin)</td><td class="num">+ 350 000 F</td><td>Vous n'avez pas encore de remboursement</td></tr>
+  <tr><td>Formation équipe — demi-journée (bonnes pratiques, revue de code sécu)</td><td class="num">200 000 F</td><td>Développeurs internes</td></tr>
+  <tr><td>Rapprochement paiements prestataire (Wave / Orange Money / Stripe) + alertes</td><td class="num">+ 250 000 F</td><td>Volume &gt; 500 transactions/mois</td></tr>
+</table>
+
+<h2>Comment ça se passe</h2>
+<ol class="steps">
+  <li><strong>Appel de cadrage, 20 minutes.</strong> Votre stack, vos flux d'argent, vos craintes. Aucun engagement.</li>
+  <li><strong>Diagnostic.</strong> Je lis le code et je teste l'application en ligne — pas un questionnaire.</li>
+  <li><strong>Devis ferme.</strong> Périmètre écrit, prix fixe, dates. Pas de facturation à l'heure qui dérape.</li>
+  <li><strong>Implémentation par lots.</strong> Un lot = un domaine (accès, OTP, argent, audit). Vous validez à chaque étape : rien n'est cassé en silence.</li>
+  <li><strong>Recette ensemble.</strong> Les 11 tests sont exécutés devant vous : accès refusé, 429, double-clic, transition interdite, journal d'audit.</li>
+  <li><strong>Garantie 30 jours.</strong> Un défaut de sécurité dans le périmètre livré : je corrige sans refacturer.</li>
+</ol>
+
+<h2>Ce que vous recevez concrètement</h2>
+<ul class="checks">
+  <li>Le code corrigé, fichier par fichier, avec les migrations de base de données</li>
+  <li>Un résumé clair : pour chaque fichier, ce qui a changé et pourquoi — lisible par un non-développeur</li>
+  <li>Une checklist de vérification finale que vous pouvez exécuter seul (commandes, URLs, résultats attendus)</li>
+  <li>Les preuves : chaque refus observé (401, 403, 404, 429), chaque test rejoué, pas d'affirmation sans sortie de commande</li>
+  <li>La liste des risques restants, classés par gravité, avec la raison pour laquelle ils le restent</li>
+</ul>
+
+<div class="quote">« Un remboursement contesté de 500 000 F coûte plus cher que trois diagnostics — et il ne se produit jamais au bon moment. »</div>
+
+<h2>10 vérifications que vous pouvez faire dès maintenant</h2>
+<p style="font-size:14px;color:var(--ink-2)">Envoyez-moi vos résultats : je vous dis en 15 minutes si votre application est exposée. Gratuit, sans engagement.</p>
+<table>
+  <tr><th>#</th><th>Test</th><th>Ce que ça révèle</th></tr>
+  <tr><td class="num">1</td><td>Connectez-vous avec un compte client, ouvrez la zone admin par l'URL directe.</td><td>Absence de contrôle serveur sur les rôles</td></tr>
+  <tr><td class="num">2</td><td>Changez un identifiant dans l'URL d'une facture ou d'un paiement.</td><td>Accès aux données d'un autre client</td></tr>
+  <tr><td class="num">3</td><td>Demandez un code OTP, utilisez-le, puis réutilisez-le.</td><td>OTP réutilisable</td></tr>
+  <tr><td class="num">4</td><td>Attendez 10 minutes et utilisez un ancien code OTP.</td><td>Absence d'expiration</td></tr>
+  <tr><td class="num">5</td><td>Tapez 10 fois un mauvais mot de passe en 30 secondes.</td><td>Absence de limitation de débit</td></tr>
+  <tr><td class="num">6</td><td>Cliquez deux fois très vite sur « Payer ».</td><td>Double débit / double transaction</td></tr>
+  <tr><td class="num">7</td><td>Demandez un remboursement avec un seul compte admin.</td><td>Absence de double validation</td></tr>
+  <tr><td class="num">8</td><td>Demandez « mot de passe oublié » avec un email inexistant, puis avec le vôtre.</td><td>Énumération des comptes clients</td></tr>
+  <tr><td class="num">9</td><td>Ouvrez la console du navigateur sur la page de paiement, cherchez <span class="num">secret</span> ou <span class="num">key</span>.</td><td>Clé secrète exposée côté client</td></tr>
+  <tr><td class="num">10</td><td>Demandez à un administrateur de retrouver qui a validé un remboursement le mois dernier.</td><td>Absence de journal d'audit</td></tr>
+</table>
+
+<div class="cta">
+  <div>
+    <p class="big">Réservez l'appel de cadrage — 20 minutes, gratuit.</p>
+    <p class="small">Vous repartez avec 3 actions prioritaires, même sans travailler avec moi.</p>
+  </div>
+  <a href="https://wa.me/2250151740187?text=Bonjour%20Maurice%2C%20je%20souhaite%20un%20cadrage%20s%C3%A9curit%C3%A9%20pour%20mon%20application.">Écrire sur WhatsApp</a>
+</div>
+
+<p class="fine">
+  Périmètre : applications web disposant de comptes utilisateurs, de paiements et d'un panneau d'administration — Supabase, Next.js, TanStack Start, Laravel, Node. Hors périmètre, sur devis : test d'intrusion externe, conformité réglementaire (RGPD / ARTCI), sécurité de l'infrastructure et du réseau. Les montants sont en francs CFA, hors taxes. Devis ferme après diagnostic ; 50 % à la commande, 50 % à la recette. Confidentialité : accord de non-divulgation signé avant tout accès au code.
+</p>
+
+</div>
+</body>
+</html>
